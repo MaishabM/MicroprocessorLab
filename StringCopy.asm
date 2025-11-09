@@ -1,0 +1,26 @@
+DATA SEGMENT
+    STR1 DB 'HELLO THERE'
+    LEN EQU $-STR1
+    STR2 DB 20DUP(0),$
+    DATA ENDS
+CODE SEGMENT
+    ASSUME CS:CODE,DS:DATA
+    START: MOV AX,DATA
+    MOV DS,AX
+    
+    MOV ES,AX
+    LEA SI,STR1
+    LEA DI,STR2
+    
+    MOV CX,LEN
+    CLD
+    REP MOVSB
+    MOV BYTE PTR [DI],'$'
+             
+    LEA DX,STR2
+    MOV AH,09H
+    INT 21H
+    MOV AH,4CH
+    INT 21H
+    CODE ENDS
+END START

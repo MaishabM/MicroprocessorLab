@@ -1,0 +1,34 @@
+DATA SEGMENT
+    NUM DW 04H,09H,16H,08H,02H;9-4+2*16/8
+    RES DW 2 DUP(0)
+DATA ENDS
+CODE SEGMENT
+ASSUME CS:CODE, DS:DATA
+START:
+    MOV AX,DATA
+    MOV DS,AX
+    
+    MOV AX,NUM+8
+    MOV BX,NUM+4
+    MUL BX 
+    
+    MOV BX,NUM+6 
+    XOR DX,DX 
+    DIV BX
+
+    MOV SI,AX 
+    
+    MOV AX,NUM+2
+    SUB AX,NUM 
+    
+    ADD AX,SI 
+    JNC STORE
+    MOV RES+2,01H
+
+STORE:
+    MOV RES,AX
+
+    MOV AH,4Ch
+    INT 21h
+    CODE ENDS
+END START

@@ -1,0 +1,26 @@
+DATA SEGMENT
+    NUM1 DW 1234H
+    NUM2 DW 8732H
+    RES DW 2DUP(0)
+    DATA ENDS
+
+CODE SEGMENT
+    ASSUME: CS:CODE,DS:DATA
+    START:
+    MOV AX,DATA
+    MOV DS,AX
+    
+    MOV AX,NUM1
+    SUB AX,NUM2
+    MOV RES,AX
+    MOV BX,0H
+    
+    JNC BREAK
+    INC BX
+    MOV RES+2,BX
+    
+    BREAK:      
+    MOV AH,4CH
+    INT 21H
+    CODE ENDS
+END START
